@@ -240,7 +240,7 @@
   </section>
 
   <!-- CATÁLOGO --> <!-- ===================================================== -->
-  <section id="catalogo" class="container py-5">
+  <a href="cateforias">Ver categorias</a>
     <!-- TÍTULO -->
     <div class="text-center mb-5">
       <h2 class="fw-bold"> Catálogo
@@ -285,19 +285,33 @@
             <th:block th:with="nombreBuscable=${#strings.toLowerCase(producto.nombre)}">
               <img th:if="${#strings.contains(nombreBuscable, 'agua')}" th:src="@{/img/aguas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+                
+                <img th:if="${#strings.contains(nombreBuscable, 'zanahorias')}" th:src="@{/img/zanahorias.png}"
+                th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
+                 <img th:if="${#strings.contains(nombreBuscable, 'aceite')}" th:src="@{/img/aceite.png}"
+                th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'gallet')}" th:src="@{/img/galletas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'arroz')}" th:src="@{/img/arroz.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'deterg')}" th:src="@{/img/detergente.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'leche')}" th:src="@{/img/leche.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'chocol')}" th:src="@{/img/chocolate.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
               <img th:if="${#strings.contains(nombreBuscable, 'gaseos')}" th:src="@{/img/gaseosas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
-              <i th:if="${!#strings.contains(nombreBuscable, 'agua') and !#strings.contains(nombreBuscable, 'galleta') and !#strings.contains(nombreBuscable, 'arroz') 
+            
+            
+                <i th:if="${!#strings.contains(nombreBuscable, 'agua') and !#strings.contains(nombreBuscable, 'galleta') and !#strings.contains(nombreBuscable, 'arroz') 
               and !#strings.contains(nombreBuscable, 'detergente') and !#strings.contains(nombreBuscable, 'leche') and !#strings.contains(nombreBuscable, 'chocolate') 
               and !#strings.contains(nombreBuscable, 'gaseosa')}"
                 class="bi bi-basket2 text-primary" style="font-size: 3rem" aria-hidden="true"></i>
