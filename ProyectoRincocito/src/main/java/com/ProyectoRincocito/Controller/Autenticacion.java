@@ -46,28 +46,40 @@ public class Autenticacion {
             Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(usuario.trim(), clave)
             );
-            String token = jwtService.generateToken(
-                (UserDetails) authentication.getPrincipal()
-            );
-            response.addHeader(
-                HttpHeaders.SET_COOKIE,
-                crearCookie(token, request, expirationMs).toString()
-            );
-
             if (authentication.getAuthorities()
                     .contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) {
+                agregarCookieAutenticacion(authentication, request, response);
                 return "redirect:/dashboard";
             }
             if (authentication.getAuthorities()
                     .contains(new SimpleGrantedAuthority("ROLE_VENDEDOR"))) {
+                agregarCookieAutenticacion(authentication, request, response);
                 return "redirect:/vendedor/pedidos";
             }
-            return "redirect:/";
+            if (authentication.getAuthorities()
+                    .contains(new SimpleGrantedAuthority("ROLE_CLIENTE"))) {
+                agregarCookieAutenticacion(authentication, request, response);
+                return "redirect:/#miPerfil";
+            }
+            return "redirect:/login?error=rol";
         } catch (AuthenticationException exception) {
             return "redirect:/login?" + ("tienda".equals(origen)
                 ? "modulo=Cliente&error=true"
                 : "error=true");
         }
+    }
+
+    private void agregarCookieAutenticacion(
+            Authentication authentication,
+            HttpServletRequest request,
+            HttpServletResponse response) {
+        String token = jwtService.generateToken(
+            (UserDetails) authentication.getPrincipal()
+        );
+        response.addHeader(
+            HttpHeaders.SET_COOKIE,
+            crearCookie(token, request, expirationMs).toString()
+        );
     }
 
     @PostMapping("/logout")

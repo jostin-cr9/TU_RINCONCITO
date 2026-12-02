@@ -43,7 +43,7 @@ public SecurityFilterChain securityFilterChain(
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/", "/login", "/registro-cliente", "/img/**")
                 .permitAll()
-            .requestMatchers("/logout").authenticated()
+            .requestMatchers("/logout").permitAll()
             .requestMatchers("/pedidos/**").hasRole("CLIENTE")
             .requestMatchers("/usuarios/**").hasRole("ADMIN")
             .requestMatchers("/vendedor/**").hasAnyRole("ADMIN", "VENDEDOR")
@@ -81,7 +81,9 @@ public AuthenticationManager authenticationManager(
             .map(usuario -> {
                 String rol = usuario.getRol();
 
-                String rolNormalizado = rol == null ? "" : rol.toUpperCase(Locale.ROOT);
+                String rolNormalizado = rol == null
+                    ? ""
+                    : rol.trim().toUpperCase(Locale.ROOT);
                 if (rolNormalizado.startsWith("ROLE_")) {
                     rolNormalizado = rolNormalizado.substring(5);
                 }
