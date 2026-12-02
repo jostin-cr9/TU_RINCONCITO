@@ -2,31 +2,31 @@ package com.ProyectoRincocito.Controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import javax.naming.AuthenticationException;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ProyectoRincocito.Security.JWTService;
+
 @Controller
 public class Autenticacion {
-    
+
     private static final String COOKIE_NAME = "AUTH_TOKEN";
 
-    private AuthenticationManager authenticationManager = null;
-    private JWTService jwtService;
-    private long expirationMs;
+    private final AuthenticationManager authenticationManager;
+    private final JWTService jwtService;
+    private final long expirationMs;
 
-    public void AutenticacionController(
+    public Autenticacion(
             AuthenticationManager authenticationManager,
             JWTService jwtService,
             @Value("${app.jwt.expiration-ms}") long expirationMs) {
@@ -42,27 +42,32 @@ public class Autenticacion {
             @RequestParam(required = false) String origen,
             HttpServletRequest request,
             HttpServletResponse response) {
-        Authentication authentication = authenticationManager.authenticate(
-            new UsernamePasswordAuthenticationToken(usuario.trim(), clave)
-        );
-        String token = jwtService.generateToken(
-            (org.springframework.security.core.userdetails.UserDetails)
-                authentication.getPrincipal()
-        );
-        response.addHeader(
-            HttpHeaders.SET_COOKIE,
-            crearCookie(token, request, expirationMs).toString()
-        );
+        try {
+            Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(usuario.trim(), clave)
+            );
+            String token = jwtService.generateToken(
+                (UserDetails) authentication.getPrincipal()
+            );
+            response.addHeader(
+                HttpHeaders.SET_COOKIE,
+                crearCookie(token, request, expirationMs).toString()
+            );
 
-        if (authentication.getAuthorities()
-                .contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) {
-            return "redirect:/dashboard";
+            if (authentication.getAuthorities()
+                    .contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) {
+                return "redirect:/dashboard";
+            }
+            if (authentication.getAuthorities()
+                    .contains(new SimpleGrantedAuthority("ROLE_VENDEDOR"))) {
+                return "redirect:/vendedor/pedidos";
+            }
+            return "redirect:/";
+        } catch (AuthenticationException exception) {
+            return "redirect:/login?" + ("tienda".equals(origen)
+                ? "modulo=Cliente&error=true"
+                : "error=true");
         }
-        if (authentication.getAuthorities()
-                .contains(new SimpleGrantedAuthority("ROLE_VENDEDOR"))) {
-            return "redirect:/vendedor/pedidos";
-        }
-        return "redirect:/";
     }
 
     @PostMapping("/logout")
