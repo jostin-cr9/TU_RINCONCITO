@@ -1,11 +1,18 @@
 package com.ProyectoRincocito.Security;
 
 import java.util.Locale;
-
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import com.ProyectoRincocito.Repository.UsuarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -13,59 +20,55 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/registro-cliente", "/img/**")
-                .permitAll()
-                .requestMatchers("/pedidos/**").hasRole("CLIENTE")
-                .requestMatchers("/usuarios/**").hasRole("ADMIN")
-                .requestMatchers("/vendedor/**").hasAnyRole("ADMIN", "VENDEDOR")
-                // El resto de la intranet es exclusivo de administración.
-                .anyRequest().hasRole("ADMIN")
-            )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .loginProcessingUrl("/login")
-                .usernameParameter("usuario")
-                .passwordParameter("clave")
-                .successHandler((request, response, authentication) -> {
-                    boolean esAdmin = authentication.getAuthorities().stream()
-                        .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMIN"));
-                    boolean esVendedor = authentication.getAuthorities().stream()
-                        .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_VENDEDOR"));
+public SecurityFilterChain securityFilterChain(
+        HttpSecurity http,
+        JWTService jwtService,
+        UserDetailsService userDetailsService) throws Exception {
 
-                    String destino = esAdmin ? "/dashboard" : (esVendedor ? "/vendedor/pedidos" : "/");
-                    response.sendRedirect(request.getContextPath() + destino);
-                })
-                .failureHandler((request, response, exception) -> {
-                    String destino = "tienda".equals(request.getParameter("origen"))
-                        ? "/login?modulo=Cliente&error=true"
-                        : "/login?error=true";
-                    response.sendRedirect(request.getContextPath() + destino);
-                })
+    http
+        .csrf(csrf -> csrf
+            .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+        )
+        .sessionManagement(session -> session
+            .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        )
+        .requestCache(cache -> cache.disable())
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/", "/login", "/registro-cliente", "/img/**")
                 .permitAll()
-            )
-            .exceptionHandling(exceptions -> exceptions
-                .accessDeniedHandler((request, response, exception) -> {
-                    response.sendRedirect(request.getContextPath() + "/");
-                })
-            )
-            
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/?logout=true")
-                .invalidateHttpSession(true)
-                .permitAll()
-            );
+            .requestMatchers("/logout").authenticated()
+            .requestMatchers("/pedidos/**").hasRole("CLIENTE")
+            .requestMatchers("/usuarios/**").hasRole("ADMIN")
+            .requestMatchers("/vendedor/**").hasAnyRole("ADMIN", "VENDEDOR")
+            .anyRequest().hasRole("ADMIN")
+        )
+        .addFilterBefore(
+            new JwtAuthenticationFilter(jwtService, userDetailsService),
+            UsernamePasswordAuthenticationFilter.class
+        )
+        .formLogin(form -> form.disable())
+        .logout(logout -> logout.disable())
+        .exceptionHandling(exceptions -> exceptions
+            .authenticationEntryPoint((request, response, exception) ->
+                response.sendRedirect(request.getContextPath() + "/login"))
+            .accessDeniedHandler((request, response, exception) ->
+                response.sendRedirect(request.getContextPath() + "/"))
+        );
 
-        return http.build();
-    }
+    return http.build();
+}
+@Bean
+public AuthenticationManager authenticationManager(
+        AuthenticationConfiguration configuration) throws Exception {
+    return configuration.getAuthenticationManager();
+}
 
     @Bean
     public PasswordEncoder passwordEncoder() {
