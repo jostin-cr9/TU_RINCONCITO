@@ -1,4 +1,4 @@
-package com.ProyectoRincocito.Config;
+package com.ProyectoRincocito.Security;
 
 import java.util.Locale;
 

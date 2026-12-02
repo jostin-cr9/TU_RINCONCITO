@@ -240,8 +240,8 @@
   </section>
 
   <!-- CATÁLOGO --> <!-- ===================================================== -->
-  <a href="cateforias">Ver categorias</a>
-    <!-- TÍTULO -->
+    <section id="catalogo" class="container py-5">
+      <!-- TÍTULO -->
     <div class="text-center mb-5">
       <h2 class="fw-bold"> Catálogo
       </h2>
@@ -286,7 +286,7 @@
               <img th:if="${#strings.contains(nombreBuscable, 'agua')}" th:src="@{/img/aguas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
                 
-                <img th:if="${#strings.contains(nombreBuscable, 'zanahorias')}" th:src="@{/img/zanahorias.png}"
+                <img th:if="${#strings.contains(nombreBuscable, 'zanahorias')}" th:src="@{/img/zanahoria.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
 
                  <img th:if="${#strings.contains(nombreBuscable, 'aceite')}" th:src="@{/img/aceite.png}"
@@ -313,7 +313,7 @@
             
                 <i th:if="${!#strings.contains(nombreBuscable, 'agua') and !#strings.contains(nombreBuscable, 'galleta') and !#strings.contains(nombreBuscable, 'arroz') 
               and !#strings.contains(nombreBuscable, 'detergente') and !#strings.contains(nombreBuscable, 'leche') and !#strings.contains(nombreBuscable, 'chocolate') 
-              and !#strings.contains(nombreBuscable, 'gaseosa')}"
+              and !#strings.contains(nombreBuscable, 'gaseosa') and !#strings.contains(nombreBuscable, 'zanahoria') and !#strings.contains(nombreBuscable, 'aceite')}" 
                 class="bi bi-basket2 text-primary" style="font-size: 3rem" aria-hidden="true"></i>
             </th:block>
           </div>
