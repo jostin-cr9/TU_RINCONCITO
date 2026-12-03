@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
             )
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/registro-cliente", "/img/**")
+                .requestMatchers("/", "/login", "/registro-cliente", "/img/**", "/css/**")
                     .permitAll()
                 .requestMatchers("/logout").permitAll()
                 .requestMatchers("/pedidos/**").hasRole("CLIENTE")

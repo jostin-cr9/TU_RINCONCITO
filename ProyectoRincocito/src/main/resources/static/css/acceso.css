@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  --access-ink: #101d35;
+  --access-muted: #647184;
+  --access-orange: #f15b2a;
+  --access-green: #287b43;
+  --access-line: #dce2e9;
+}
+
+* { box-sizing: border-box; }
+
+body.access-page {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--access-ink);
+  background: #f4f6f8;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.access-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(520px, 1fr);
+  min-height: 100vh;
+}
+
+.access-visual {
+  min-height: 100vh;
+  background-color: #263b3b;
+  background-image: url("../img/entrada-tu-rinconcito.jpg");
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+
+.access-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 48px 36px;
+  background: #f4f6f8;
+}
+
+.access-card {
+  width: min(100%, 464px);
+  padding: 38px 38px 30px;
+  border: 1px solid rgba(16, 29, 53, .04);
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(24, 37, 55, .11);
+}
+
+.access-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  color: #697587;
+  font-size: .76rem;
+}
+
+.access-eyebrow span { color: var(--access-green); font-weight: 800; }
+.access-eyebrow i { width: 3px; height: 3px; border-radius: 50%; background: #9ba5b1; }
+
+.access-card h1 {
+  margin: 0 0 5px;
+  color: var(--access-ink);
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.access-description { margin: 0 0 24px; color: var(--access-muted); font-size: .92rem; }
+.access-form .form-label { margin-bottom: 7px; color: #1e2a3c; font-size: .84rem; font-weight: 700; }
+.access-form .form-control {
+  min-height: 49px;
+  border: 1px solid var(--access-line);
+  border-radius: 9px;
+  background: #f8f9fb;
+  color: #17243a;
+  font-size: .94rem;
+  box-shadow: none;
+}
+
+.access-form .form-control:focus {
+  border-color: #f18b68;
+  background: #fff;
+  box-shadow: 0 0 0 .22rem rgba(241, 91, 42, .13);
+}
+
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 46px; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #44536a;
+}
+.password-toggle:hover, .password-toggle:focus-visible { background: #edf0f4; }
+.access-switch a { color: #a94b2d; font-weight: 650; text-decoration: none; }
+.access-switch a:hover { text-decoration: underline; }
+
+.access-submit {
+  width: 100%;
+  min-height: 51px;
+  border: 2px solid var(--access-orange);
+  border-radius: 10px;
+  background: var(--access-ink);
+  color: #fff;
+  font-weight: 750;
+  box-shadow: 0 5px 14px rgba(16, 29, 53, .13);
+  transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.access-submit:hover, .access-submit:focus-visible {
+  border-color: var(--access-orange);
+  background: #1a2c49;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(16, 29, 53, .18);
+  transform: translateY(-1px);
+}
+
+.access-switch { margin: 17px 0 0; color: #303b4c; text-align: center; font-size: .88rem; }
+.back-link { display: block; width: fit-content; margin: 22px auto 0; color: #6b7686; font-size: .83rem; text-decoration: none; }
+.back-link:hover { color: var(--access-ink); }
+.back-link i { margin-right: 5px; }
+.optional-label { color: #7e8998; font-weight: 400; }
+.form-check-input:checked { border-color: var(--access-green); background-color: var(--access-green); }
+.form-check-label { color: #465367; font-size: .84rem; }
+.access-card-register { width: min(100%, 590px); padding: 30px 34px 24px; }
+.access-card-register .access-eyebrow { margin-bottom: 9px; }
+.access-card-register .access-description { margin-bottom: 17px; }
+.access-card-register .access-form .form-control { min-height: 44px; }
+.access-card-register .access-submit { min-height: 48px; }
+.access-card-register .back-link { margin-top: 16px; }
+.access-card-register .access-switch { margin-top: 14px; }
+.alert { font-size: .84rem; }
+
+@media (max-width: 1050px) {
+  .access-layout { grid-template-columns: minmax(0, .92fr) minmax(470px, 1.08fr); }
+  .access-side { padding: 36px 25px; }
+  .access-card { padding-right: 30px; padding-left: 30px; }
+}
+
+@media (max-width: 760px) {
+  .access-layout { display: flex; flex-direction: column; }
+  .access-visual {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    height: clamp(210px, 34vh, 300px);
+    background-position: left top;
+    background-size: 200% 100%;
+  }
+  .access-side { flex: 1; min-height: auto; padding: 24px 16px 32px; }
+  .access-card, .access-card-register { width: min(100%, 520px); padding: 28px 23px 24px; border-radius: 17px; }
+  .access-card h1 { font-size: 1.8rem; }
+}
+
+@media (max-width: 440px) {
+  .access-visual { height: 220px; }
+  .access-card, .access-card-register { padding: 24px 18px 21px; }
+  .access-card-register .row { --bs-gutter-x: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

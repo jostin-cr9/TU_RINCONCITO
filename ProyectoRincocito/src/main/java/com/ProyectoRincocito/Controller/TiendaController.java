@@ -137,7 +137,7 @@ public String registrarCliente(
     usuario.setActivo(true);
     usuarioRepository.save(usuario);
 
-    return "redirect:/?registro=exitoso";
+    return "redirect:/login?modulo=Cliente&registro=exitoso";
 }
 
     @Transactional
