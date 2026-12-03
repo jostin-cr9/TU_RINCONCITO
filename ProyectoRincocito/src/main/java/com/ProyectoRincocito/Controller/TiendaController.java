@@ -61,8 +61,14 @@ public class TiendaController {
     @GetMapping("/")
     public String inicio(Model model, Authentication authentication) {
         model.addAttribute("productosCatalogo", productoRepository.findAll());
-        if (authentication != null && authentication.isAuthenticated()
-                && !(authentication instanceof AnonymousAuthenticationToken)
+        boolean autenticado = authentication != null && authentication.isAuthenticated()
+                && !(authentication instanceof AnonymousAuthenticationToken);
+        model.addAttribute("esPersonal", autenticado && authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN")
+                        || authority.getAuthority().equals("ROLE_VENDEDOR")));
+        model.addAttribute("esCliente", autenticado && authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_CLIENTE")));
+        if (autenticado
                 && authentication.getAuthorities().stream()
                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_CLIENTE"))) {
             clienteRepository.findByCorreoIgnoreCase(authentication.getName()).ifPresent(cliente -> {

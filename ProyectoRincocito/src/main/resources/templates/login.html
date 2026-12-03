@@ -15,7 +15,8 @@
       <div class="text-center mb-4">
         <img th:src="@{/img/logo_sin_fondo_BODEGA.png}" alt="logo" width="120" height="80" class="mb-2">
         <h1 class="h4 text-success mb-1 fw-bold">TU RINCONCITO</h1>
-        <p class="text-muted small mb-0" th:text="${modulo == 'Cliente' ? 'Accede a tu cuenta de cliente para continuar con tu compra.' : 'Acceso para administración y vendedores.'}">Acceso para administración y vendedores.</p>
+        <p class="text-muted small mb-0"
+          th:text="${modulo == 'Usuarios' ? 'Panel de usuarios: consulta las cuentas y administra el acceso de vendedores.' : modulo == 'Empleados' ? 'Panel de empleados: gestiona y prepara los pedidos de los clientes.' : modulo == 'Inventario' ? 'Panel de inventario: consulta existencias y movimientos de productos.' : modulo == 'Cliente' ? 'Accede a tu cuenta de cliente para continuar con tu compra.' : 'Acceso para administración y vendedores.'}">Acceso para administración y vendedores.</p>
       </div>
 
       <div th:if="${param.error != null and param.error[0] != 'rol'}" class="alert alert-danger" role="alert">
@@ -29,6 +30,7 @@
       </div>
 
       <form id="formLogin" th:action="@{/login}" method="post">
+        <input th:if="${modulo == 'Usuarios' or modulo == 'Empleados' or modulo == 'Inventario'}" type="hidden" name="modulo" th:value="${modulo}">
         <input th:if="${modulo == 'Cliente'}" type="hidden" name="origen" value="tienda">
         <div class="mb-3 fw-bold">
           <label for="usuario" class="form-label">Usuario</label>
