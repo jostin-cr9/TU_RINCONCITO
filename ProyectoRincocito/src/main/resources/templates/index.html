@@ -15,17 +15,20 @@
     <div class="container-fluid px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
       <span class="small d-none d-md-inline">🏪 Bienvenido a Tu Rinconcito</span>
       <div class="d-flex align-items-center gap-1">
-        <a th:href="${esPersonal ? '/usuarios' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Usuarios')}" class="icono-modulo" title="Usuarios">
+        <a th:href="${esPersonal ? '/usuarios' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Usuarios')}"
+          class="icono-modulo" title="Usuarios">
           <i class="bi bi-people-fill"></i>
           <span class="d-none d-sm-inline small">Usuarios</span>
         </a>
 
-        <a th:href="${esPersonal ? '/vendedor/pedidos' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Empleados')}" class="icono-modulo" title="Empleados">
+        <a th:href="${esPersonal ? '/vendedor/pedidos' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Empleados')}"
+          class="icono-modulo" title="Empleados">
           <i class="bi bi-person-badge-fill"></i>
           <span class="d-none d-sm-inline small">Empleados</span>
         </a>
 
-        <a th:href="${esPersonal ? '/inventario' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Inventario')}" class="icono-modulo" title="Inventario">
+        <a th:href="${esPersonal ? '/inventario' : (esCliente ? '/?accesoDenegado=panel' : '/login?modulo=Inventario')}"
+          class="icono-modulo" title="Inventario">
           <i class="bi bi-box-seam-fill"></i>
           <span class="d-none d-sm-inline small">Inventario</span>
         </a>
@@ -246,8 +249,8 @@
   </section>
 
   <!-- CATÁLOGO --> <!-- ===================================================== -->
-    <section id="catalogo" class="container py-5">
-      <!-- TÍTULO -->
+  <section id="catalogo" class="container py-5">
+    <!-- TÍTULO -->
     <div class="text-center mb-5">
       <h2 class="fw-bold"> Catálogo
       </h2>
@@ -291,11 +294,14 @@
             <th:block th:with="nombreBuscable=${#strings.toLowerCase(producto.nombre)}">
               <img th:if="${#strings.contains(nombreBuscable, 'agua')}" th:src="@{/img/aguas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
-                
-                <img th:if="${#strings.contains(nombreBuscable, 'zanahorias')}" th:src="@{/img/zanahoria.png}"
+
+              <img th:if="${#strings.contains(nombreBuscable, 'zanahorias')}" th:src="@{/img/zanahoria.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
 
-                 <img th:if="${#strings.contains(nombreBuscable, 'aceite')}" th:src="@{/img/aceite.png}"
+              <img th:if="${#strings.contains(nombreBuscable, 'aceite')}" th:src="@{/img/aceite.png}"
+                th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
+
+              <img th:if="${#strings.contains(nombreBuscable, 'mayonesa')}" th:src="@{/img/mayonesa.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
 
               <img th:if="${#strings.contains(nombreBuscable, 'gallet')}" th:src="@{/img/galletas.png}"
@@ -315,11 +321,12 @@
 
               <img th:if="${#strings.contains(nombreBuscable, 'gaseos')}" th:src="@{/img/gaseosas.png}"
                 th:alt="${producto.nombre}" class="img-fluid p-3" style="max-height: 150px; object-fit: contain">
-            
-            
-                <i th:if="${!#strings.contains(nombreBuscable, 'agua') and !#strings.contains(nombreBuscable, 'galleta') and !#strings.contains(nombreBuscable, 'arroz') 
+
+
+              <i th:if="${!#strings.contains(nombreBuscable, 'agua') and !#strings.contains(nombreBuscable, 'galleta') and !#strings.contains(nombreBuscable, 'arroz') 
               and !#strings.contains(nombreBuscable, 'detergente') and !#strings.contains(nombreBuscable, 'leche') and !#strings.contains(nombreBuscable, 'chocolate') 
-              and !#strings.contains(nombreBuscable, 'gaseosa') and !#strings.contains(nombreBuscable, 'zanahoria') and !#strings.contains(nombreBuscable, 'aceite')}" 
+              and !#strings.contains(nombreBuscable, 'gaseosa') and !#strings.contains(nombreBuscable, 'zanahoria') and !#strings.contains(nombreBuscable, 'aceite') 
+              and !#strings.contains(nombreBuscable, 'mayonesa')}"
                 class="bi bi-basket2 text-primary" style="font-size: 3rem" aria-hidden="true"></i>
             </th:block>
           </div>
@@ -376,8 +383,8 @@
                 th:text="|Pedido #${venta.id} · ${#temporals.format(venta.fecha, 'dd/MM/yyyy HH:mm')}|">Pedido</span>
               <strong class="ms-auto me-3" th:text="|S/ ${#numbers.formatDecimal(venta.total, 1, 2)}|">S/ 0.00</strong>
               <span class="badge rounded-pill"
-                    th:classappend="${venta.estado == 'ARMADO'} ? ' text-bg-success' : (${venta.estado == 'PENDIENTE'} ? ' text-bg-warning' : ' text-bg-secondary')"
-                    th:text="${venta.estado == 'ARMADO'} ? 'Armado' : (${venta.estado == 'PENDIENTE'} ? 'Por preparar' : 'Recibido')">Recibido</span>
+                th:classappend="${venta.estado == 'ARMADO'} ? ' text-bg-success' : (${venta.estado == 'PENDIENTE'} ? ' text-bg-warning' : ' text-bg-secondary')"
+                th:text="${venta.estado == 'ARMADO'} ? 'Armado' : (${venta.estado == 'PENDIENTE'} ? 'Por preparar' : 'Recibido')">Recibido</span>
             </button>
           </h3>
           <div class="accordion-collapse collapse" th:id="|compra${venta.id}|" data-bs-parent="#acordeonCompras">
@@ -857,9 +864,9 @@
         <button th:if="${clienteActual != null}" class="btn btn-primary w-100 mt-3" type="submit">
           Confirmar pedido
         </button>
-      <a th:if="${clienteActual == null}" class="btn btn-primary w-100 mt-3" th:href="@{/login(modulo='Cliente')}">
+        <a th:if="${clienteActual == null}" class="btn btn-primary w-100 mt-3" th:href="@{/login(modulo='Cliente')}">
           Continuar con el pedido
-      </a>
+        </a>
 
       </form>
 
